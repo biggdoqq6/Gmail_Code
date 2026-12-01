@@ -530,11 +530,15 @@ ipcMain.handle('updater:install', () => {
   return { ok: true };
 });
 
-// Auto-check for updates silently 4 seconds after launch when installed
+// Auto-check for updates silently 3 seconds after launch and every 15 minutes when installed
 app.whenReady().then(() => {
   if (app.isPackaged) {
     setTimeout(() => {
       autoUpdater.checkForUpdates().catch(() => {});
-    }, 4000);
+    }, 3000);
+
+    setInterval(() => {
+      autoUpdater.checkForUpdates().catch(() => {});
+    }, 15 * 60 * 1000);
   }
 });

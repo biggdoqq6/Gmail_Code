@@ -1127,6 +1127,7 @@ function setupEventListeners() {
 // GitHub Auto-Updater UI Controller
 // ==========================================
 let currentAppVersion = '1.0.0';
+let lastPromptedUpdateVersion = null;
 
 async function initAutoUpdaterUI() {
   if (!window.gvaultAPI?.getUpdaterInfo) return;
@@ -1192,6 +1193,12 @@ function handleUpdaterStatus(data) {
     btnCheck?.classList.add('hidden');
     btnDownload?.classList.remove('hidden');
     btnInstall?.classList.add('hidden');
+
+    // Automatically open the Update Popup Modal inside the app when a new version is found
+    if (lastPromptedUpdateVersion !== data.version) {
+      lastPromptedUpdateVersion = data.version;
+      document.getElementById('updateModal')?.classList.remove('hidden');
+    }
     showToast(`មាន Version ថ្មី ${newVer} អាចអាប់ដេតបាន!`);
   } else if (data.status === 'not-available') {
     if (pillBtn) pillBtn.classList.remove('has-update');
