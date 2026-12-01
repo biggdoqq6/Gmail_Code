@@ -1121,6 +1121,11 @@ function setupEventListeners() {
   document.getElementById('btnUpdateInstall')?.addEventListener('click', () => {
     window.gvaultAPI.installUpdate();
   });
+
+  // Telegram Channel Link
+  document.getElementById('btnTelegramChannel')?.addEventListener('click', () => {
+    window.gvaultAPI.openExternalUrl('https://t.me/+72VONxQ8TAoxYzk9');
+  });
 }
 
 // ==========================================
@@ -1214,11 +1219,15 @@ function handleUpdaterStatus(data) {
   } else if (data.status === 'downloading') {
     const pct = data.percent || 0;
     const speedMb = data.bytesPerSecond ? (data.bytesPerSecond / (1024 * 1024)).toFixed(2) : '0.00';
+    const transferredMb = data.transferred ? (data.transferred / (1024 * 1024)).toFixed(2) : '0.00';
+    const totalMb = data.total ? (data.total / (1024 * 1024)).toFixed(2) : '0.00';
     if (pillText) pillText.textContent = `Downloading ${pct}%`;
     progressWrap?.classList.remove('hidden');
     if (progressFill) progressFill.style.width = `${pct}%`;
     if (progressPercent) progressPercent.textContent = `${pct}%`;
-    if (progressLabel) progressLabel.textContent = `កំពុងទាញយក... (${speedMb} MB/s)`;
+    if (progressLabel) {
+      progressLabel.textContent = `កំពុងទាញយកផ្នែកថ្មី... ${transferredMb} / ${totalMb} MB (${speedMb} MB/s)`;
+    }
     btnCheck?.classList.add('hidden');
     btnDownload?.classList.add('hidden');
     btnInstall?.classList.add('hidden');

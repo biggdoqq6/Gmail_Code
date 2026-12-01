@@ -423,11 +423,21 @@ ipcMain.handle('data:openDataFolder', () => {
   return { ok: true, path: DATA_DIR };
 });
 
+ipcMain.handle('shell:openExternal', (_event, url) => {
+  if (typeof url === 'string' && /^https:\/\/t\.me\//i.test(url)) {
+    shell.openExternal(url);
+    return { ok: true };
+  }
+  return { ok: false };
+});
+
 // ==========================================
 // GitHub Auto-Updater (electron-updater)
 // ==========================================
 autoUpdater.autoDownload = false;
 autoUpdater.autoInstallOnAppQuit = true;
+// Enable Differential (Delta) Updates using .blockmap so users only download changed parts
+autoUpdater.disableDifferentialDownload = false;
 
 function sendUpdaterStatus(payload) {
   if (mainWindow && !mainWindow.isDestroyed()) {

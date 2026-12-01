@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('gvaultAPI', {
   exportFile: (dataStr, defaultName) =>
     ipcRenderer.invoke('data:exportFile', { dataStr, defaultName }),
   openDataFolder: () => ipcRenderer.invoke('data:openDataFolder'),
+  openExternalUrl: (url) => ipcRenderer.invoke('shell:openExternal', url),
 
   getUpdaterInfo: () => ipcRenderer.invoke('updater:getInfo'),
   checkForUpdates: () => ipcRenderer.invoke('updater:check'),
