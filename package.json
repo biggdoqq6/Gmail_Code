@@ -1,6 +1,6 @@
 {
   "name": "gvault-gmail-manager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Clean Modern Desktop Gmail Account & 2FA Manager",
   "main": "main.js",
   "scripts": {
@@ -18,9 +18,11 @@
       "main.js",
       "preload.js",
       "src/**/*",
+      "build/icon.png",
       "package.json"
     ],
     "win": {
+      "icon": "build/icon.ico",
       "target": [
         {
           "target": "nsis",
@@ -34,7 +36,9 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
     },
     "publish": [
       {
