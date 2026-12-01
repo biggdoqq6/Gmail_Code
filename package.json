@@ -1,0 +1,68 @@
+{
+  "name": "gvault-gmail-manager",
+  "version": "1.0.0",
+  "description": "Clean Modern Desktop Gmail Account & 2FA Manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
+  },
+  "build": {
+    "appId": "com.gvault.gmailmanager",
+    "productName": "GVault",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "biggdoqq6",
+        "repo": "Gmail_Code"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/biggdoqq6/Gmail_Code.git"
+  },
+  "keywords": [
+    "gmail",
+    "manager",
+    "2fa",
+    "totp",
+    "electron",
+    "vault"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}
